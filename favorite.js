@@ -32,20 +32,41 @@ async function favPage() {
 const div = document.createElement("div")
 
 const img = document.createElement("img")
-img.src= `https://www.artic.edu/iiif/2/${artData.image_id}/full/843,/0/default.jpg`
 
+img.src= artData.image_id ? `https://www.artic.edu/iiif/2/${artData.image_id}/full/843,/0/default.jpg` : "./images/no-image-icon-23485.png"
+img.className = "image"
+
+const div2 = document.createElement("div")
+div2.className="div2"
 const title = document.createElement("p")
-title.textContent = artData.title
+title.innerHTML = `<span class="bold">Title: </span> ${artData.title}`
 
 const artistTitle = document.createElement("p")
-artistTitle.textContent = artData.artist_title
+const artist = artData.artist_title ? artData.artist_title : "N/A"
 
+artistTitle.innerHTML = `<span class="bold">Artist: </span> ${artist}`
 const dateDisplay = document.createElement("p")
-dateDisplay.textContent = artData.date_display
+dateDisplay.innerHTML = `<span class="bold">Date: </span> ${artData.date_display}`
+const deleteBtn = document.createElement("button")
+deleteBtn.textContent = "Delete"
 
-
-div.append(img, title, artistTitle, dateDisplay)
+div.append(img)
+div2.append(title, artistTitle, dateDisplay,deleteBtn)
 favorite.appendChild(div)
+favorite.appendChild(div2)
+
+//when button is clicked, delete item
+deleteBtn.addEventListener("click", ()=>{
+    let fav = JSON.parse(localStorage.getItem("favoriteKey" || "[]"))//get item from storage
+
+    fav = fav.filter(item => item !== id)
+
+    localStorage.setItem("favoriteKey", JSON.stringify(fav))
+    div.remove()
+    div2.remove()
+
+    
+})
 
     }catch(error){
     console.error(error.message)

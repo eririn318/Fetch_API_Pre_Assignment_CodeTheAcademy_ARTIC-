@@ -15,6 +15,9 @@ async function artDetail(){
 
         const art = document.createElement("div")
         const img = document.createElement("img")
+        img.className = "image"
+        const divLeft = document.createElement("div")
+        divLeft.className = "divLeft"
         const h1 = document.createElement("h1")
         const p = document.createElement("p")
         const p1 = document.createElement("p")  
@@ -32,27 +35,29 @@ async function artDetail(){
 
         const artWorks = data.data
         const identifier = artWorks.image_id
-        const imgUrl = `https://www.artic.edu/iiif/2/${identifier}/full/843,/0/default.jpg`
+        const imgUrl = identifier ? `https://www.artic.edu/iiif/2/${identifier}/full/843,/0/default.jpg` : "./images/no-image-icon-23485.png"
 
         img.src = imgUrl
         h1.textContent = artWorks.title
         p1.textContent = artWorks.artist_title
         p2.textContent = artWorks.date_display
         p3.textContent = artWorks.description
-        p4.textContent = `Artist: ${artWorks.artist_title}`
-        p5.textContent = `Title: ${artWorks.title}`
-        p6.textContent = `Date: ${artWorks.date_display}`
-        p7.textContent = `Medium: ${artWorks.medium_display}`
-        p8.textContent = `Dimension: ${artWorks.dimensions}`
-        p9.textContent = `Credit line: ${artWorks.credit_line}`
+        p4.innerHTML = `<span class="bold">Artist: </span>${artWorks.artist_title}`
+        p5.innerHTML = `<span class="bold">Title: </span> ${artWorks.title}`
+        p6.innerHTML = `<span class="bold">Date:</span> ${artWorks.date_display}`
+        p7.innerHTML = `<span class="bold">Medium: </span>${artWorks.medium_display}`
+        p8.innerHTML = `<span class="bold">Dimension: </span>${artWorks.dimensions}`
+        p9.innerHTML = `<span class="bold">Credit line: </span>${artWorks.credit_line}`
         // p10.textContent = `Reference Number: ${artWorks.}`
         // p11.textContent = `Copyright: ${artWorks.}`
 
 
 
 
-        art.append(img,h1,p,p1,p2,p3,p4,p5,p6,p7,p8,p9)
+        art.append(img)
+        divLeft.append(h1,p,p2,p3,p4,p5,p6,p7,p8,p9)
         artDetail.appendChild(art)
+        artDetail.appendChild(divLeft)
 
     }catch(error){
         console.error(error.message)
